@@ -1,16 +1,6 @@
 {
   "transactions": [
     {
-      "id": "1",
-      "value": "100",
-      "description": "T-Shirt Black/M",
-      "method": "credit_card",
-      "cardNumber": "3486",
-      "cardHolderName": "Fonsi Julian",
-      "cardExpirationDate": "04/28",
-      "cardCvv": "290"
-    },
-    {
       "id": "2",
       "value": "340.50",
       "description": "T-Shirt Black/M",
@@ -22,13 +12,13 @@
     },
     {
       "id": "3",
-      "value": "200",
-      "description": "T-Shirt White/W",
-      "method": "debit_card",
-      "cardNumber": "6543",
-      "cardHolderName": "Bette Davis",
-      "cardExpirationDate": "06/26",
-      "cardCvv": "328"
+      "value": "250.00",
+      "description": "T-Shirt",
+      "method": "credit_card",
+      "cardNumber": "2222",
+      "cardHolderName": "Simplenube Store",
+      "cardExpirationDate": "04/28",
+      "cardCvv": "222"
     }
   ],
   "receivables": [
@@ -58,6 +48,60 @@
       "discount": "4",
       "total": "96",
       "transaction_id": "1"
+    },
+    {
+      "id": "2",
+      "transaction_id": "1",
+      "status": "waiting_funds",
+      "create_date": "2025-07-29T04:50:54.203648",
+      "subtotal": "250.00",
+      "discount": "0.00",
+      "total": "240.0"
+    },
+    {
+      "id": "2",
+      "transaction_id": "1",
+      "status": "waiting_funds",
+      "create_date": "2025-07-29T04:54:18.828055",
+      "subtotal": "250.00",
+      "discount": "0.00",
+      "total": "240.0"
+    },
+    {
+      "id": "2",
+      "transaction_id": "1",
+      "status": "waiting_funds",
+      "create_date": "2025-07-29T05:18:05.893824",
+      "subtotal": "250.00",
+      "discount": "0.00",
+      "total": "240.0"
+    },
+    {
+      "id": "4",
+      "transaction_id": "3",
+      "status": "waiting_funds",
+      "create_date": "2025-07-29T05:18:12.585920",
+      "subtotal": "250.00",
+      "discount": "0.00",
+      "total": "240.0"
+    },
+    {
+      "id": "2",
+      "transaction_id": "1",
+      "status": "waiting_funds",
+      "create_date": "2025-07-29T05:50:33.037998",
+      "subtotal": "250.00",
+      "discount": "0.00",
+      "total": "240.0"
+    },
+    {
+      "id": "4",
+      "transaction_id": "3",
+      "status": "waiting_funds",
+      "create_date": "2025-07-29T05:50:35.235721",
+      "subtotal": "250.00",
+      "discount": "0.00",
+      "total": "240.0"
     }
   ]
 }

@@ -1,5 +1,13 @@
 services:
 
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    stop_grace_period: 1s
+    networks:
+      - app-network
+
   json-server:
     image: vimagick/json-server
     command: -h 0.0.0.0 -p 8080 /config/db.json
@@ -8,6 +16,8 @@ services:
       - "8080:8080"
     volumes:
       - ./config:/config
+    networks:
+      - app-network
 
   numerator-api:
     image: node:20-alpine
@@ -18,9 +28,39 @@ services:
       - "3000:3000"
     volumes:
       - ./numerator-api:/app
+    networks:
+      - app-network
 
-  tcpdump:
-    image: alpine
-    command: sh -c "apk add --no-cache ngrep && ngrep -l -s 200000 -d any -W byline -q -t '^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS) ' port 8080"
+  orchestration-api:
+    image: python:3.11-slim
+    command: sh -c "pip install -r requirements.txt && cd src && python -m orchestration_api.main"
     stop_grace_period: 1s
-    network_mode: "service:json-server"
+    working_dir: /app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./orchestration_api:/app
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - NUMERATOR_API_URL=http://numerator-api:3000/numerator
+      - JSON_SERVER_URL=http://json-server:8080
+    depends_on:
+      - redis
+      - json-server
+      - numerator-api
+    networks:
+      - app-network
+
+  # tcpdump:
+  #   image: alpine
+  #   command: sh -c "apk add --no-cache ngrep && ngrep -l -s 200000 -d any -W byline -q -t '^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS) ' port 8080"
+  #   stop_grace_period: 1s
+  #   network_mode: "service:json-server"
+  #   networks:
+  #     - app-network
+
+networks:
+  app-network:
+    driver: bridge
