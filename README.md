@@ -65,6 +65,7 @@ This will expose:
 
 1. In http://0.0.0.0:8080/ the API for managing transactions and receivables
 2. In http://0.0.0.0:3000/ the API for ids generation.
+3. In http://0.0.0.0:8000/ the Orchestation API 
 
 ## API Services Overview
 
@@ -86,33 +87,4 @@ This will expose:
 | `receivables`     | `POST`   | Create a new receivable. Use numerator-api to generate a unique ID. | `{ "id": <string>, "transaction_id": <string>, "status": "waiting_funds", "create_date": "2022-05-20T19:20:14.576-03:00", "subtotal": "250", "discount": "10", "total": "240" }` |
 | `receivables/:id` | `DELETE` | Delete a receivable by ID.                                          | -                                                                                                                                                                                |
 
-### Numerator
 
-Numerator is a service that provides the current ID and stores the following one, which are required for creating transactions and receivables. 
-Although the service offers several endpoints, you’re not required to use all of them. The implementation can be done in various ways depending on your approach 
-to generating unique IDs.
-
-| Endpoint                 | Method   | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Request Body                                     |
-|--------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|
-| `numerator`              | `GET`    | Retrieves the current numerator value, regardless of the lock status. Always returns the current value, even if the repository is locked.                                                                                                                                                                                                                                                                                                                                          | -                                                |
-| `numerator`              | `PUT`    | Sets the numerator value to the specified `value` immediately, without checking if the repository is locked.                                                                                                                                                                                                                                                                                                                                                                       | `{ "value": <number> }`                          |
-| `numerator/test-and-set` | `PUT`    | Atomically sets the numerator to `newValue` if the current value matches `oldValue`. Returns `newValue` on success,  or HTTP 400 error with a body `{ "error": "Numerator does not match the expected old value.", "currentNumerator": <number> }` if it fails. This operation is atomic, ensuring that the comparison and setting of the new value cannot be interrupted by other operations.                                                                                     | `{ "oldValue": <number>, "newValue": <number> }` |
-| `numerator/lock`         | `POST`   | Sets the lock flag (`lock = true`) on the numerator repository, blocking it until the numerator can be accessed. There is a timeout parameter which is the amount of time the system will keep trying to acquire the lock (default timeout is 10,000 milliseconds or 10 seconds) - it does NOT release the lock. It throws an exception on timeout. Only one request can hold the lock at a time, and the lock is not automatically released when the request finishes processing. | `{ "timeout": <number, in milliseconds> }`       |
-| `numerator/lock`         | `DELETE` | Releases the lock by setting the lock flag to `false`. If it's already `false`, it remains unchanged.                                                                                                                                                                                                                                                                                                                                                                              | -                                                |
-
-## Bonus Track (Optional)
-
-**If time permits**, consider implementing the following bonus tasks, while **these tasks are optional**, completing
-them will be viewed favorably in the evaluation process.
-
-### **Calculate Receivable total's per period**
-
-Develop functionality to calculate the receivable total's per period. The response should include:
-
-- Total amount of receivables.
-- Amount receivable in the future.
-- Total fee charged.
-
-### **List all Transactions**
-
-Create an endpoint that returns all transactions.

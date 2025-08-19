@@ -53,14 +53,6 @@ services:
     networks:
       - app-network
 
-  # tcpdump:
-  #   image: alpine
-  #   command: sh -c "apk add --no-cache ngrep && ngrep -l -s 200000 -d any -W byline -q -t '^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS) ' port 8080"
-  #   stop_grace_period: 1s
-  #   network_mode: "service:json-server"
-  #   networks:
-  #     - app-network
-
 networks:
   app-network:
     driver: bridge

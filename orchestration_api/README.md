@@ -59,14 +59,3 @@ The project includes unit and integration tests to ensure functionality and reli
 ```
 pytest
 ```
-
-## Bonus Features
-
-If time permits, consider implementing additional features such as:
-
-- **Receivable Totals Calculation**: An endpoint to calculate total receivables per period.
-- **Enhanced Transaction Listing**: An endpoint to return detailed transaction information.
-
-## Contributing
-
-Contributions are welcome! Please submit a pull request or open an issue for discussion.
